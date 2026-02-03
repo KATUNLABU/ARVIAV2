@@ -1,0 +1,108 @@
+---
+const { pathname } = Astro.url;
+const pathSegments = pathname.split('/').filter((segment) => segment !== '');
+
+const breadcrumbMap: Record<string, string> = {
+  'modelos': 'Catálogo',
+  'que-arivia-comprar': 'Tu Arivia Ideal',
+  'contacto': 'Contacto',
+  'brochures': 'Folletos',
+};
+
+// Helper to get formatted name
+const getName = (segment: string) => {
+    // Check if it's a known static route
+    if (breadcrumbMap[segment]) return breadcrumbMap[segment];
+    
+    // Formatting: replace hyphens with spaces, capitalize
+    return segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+};
+
+const isHomePage = pathname === '/' || pathname === '';
+---
+
+{ !isHomePage && (
+<nav aria-label="Breadcrumb" class="breadcrumbs">
+  <ol>
+    <li>
+      <a href="/">Inicio</a>
+    </li>
+    {pathSegments.map((segment, index) => {
+      const href = `/${pathSegments.slice(0, index + 1).join('/')}`;
+      const isLast = index === pathSegments.length - 1;
+      const name = getName(segment);
+
+      return (
+        <li>
+          <span class="separator">/</span>
+          {isLast ? (
+            <span aria-current="page">{name}</span>
+          ) : (
+            <a href={href}>{name}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+)}
+
+<style>
+  .breadcrumbs {
+    padding: 0.5rem 1.5rem; /* Match nav padding */
+    font-size: 0.9rem;
+    color: var(--text-color, #333);
+    margin-top: 80px; /* Offset for fixed navbar */
+    margin-bottom: -60px; /* Pull content up slightly if needed */
+    z-index: 90;
+    position: relative;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .breadcrumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  .breadcrumbs li {
+    display: flex;
+    align-items: center;
+  }
+
+  .breadcrumbs a {
+    color: var(--accent-color, #0066ff);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+
+  .breadcrumbs a:hover {
+    text-decoration: underline;
+  }
+
+  .separator {
+    margin-right: 0.5rem;
+    color: #999;
+  }
+
+  .breadcrumbs span[aria-current="page"] {
+    color: var(--text-color, #333);
+    font-weight: 600;
+  }
+  
+  /* Mobile adjustments */
+  @media (max-width: 768px) {
+    .breadcrumbs {
+        margin-top: 70px;
+        font-size: 0.8rem;
+    }
+  }
+</style>

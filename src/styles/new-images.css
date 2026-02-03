@@ -1,0 +1,13 @@
+/* New Image Styles for Cards */
+.p-image {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+    mix-blend-mode: multiply;
+}
+
+.p-card:hover .p-image {
+    transform: scale(1.05) translateY(-5px);
+}

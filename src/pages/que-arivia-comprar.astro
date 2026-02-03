@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Gachapon from '../components/Gachapon.astro';
+import { products } from '../data/products';
 ---
 
 <Layout title="¿Qué Arivia Comprar? | Encuesta Interactiva">
@@ -13,45 +14,59 @@ import Gachapon from '../components/Gachapon.astro';
         <div class="content-wrapper">
             <header class="survey-header">
                 <h1>¿Qué <span class="gradient-text">Arivia</span> necesitas?</h1>
-                <p>Responde estas sencillas preguntas y deja que el Gachapon del destino decida tu futuro de impresión.</p>
+                <p>Responde estas preguntas para descubrir tu modelo ideal</p>
             </header>
 
             <div class="survey-container">
-                <!-- Question 1 -->
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    <div class="steps-count">
+                        <span id="step-number">1</span> / 3
+                    </div>
+                </div>
+
+                <!-- Question 1: Color vs Mono -->
                 <div class="step active" id="step-1">
                     <div class="question-card">
-                        <span class="step-indicator">Paso 1 de 2</span>
-                        <h2>¿Cómo ves el mundo de tu empresa?</h2>
+                        <h2>¿Qué tipo de documentos imprimes?</h2>
                         <div class="options-grid">
                             <button class="option-btn" onclick="selectOption('type', 'color')">
-                                <div class="icon">🎨</div>
-                                <h3>A todo Color</h3>
-                                <p>Necesito impacto, gráficos y vida en mis documentos.</p>
+                                <div class="icon-box color">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                                </div>
+                                <h3>Color</h3>
+                                <p>Marketing, presentaciones y gráficos impactantes.</p>
                             </button>
                             <button class="option-btn" onclick="selectOption('type', 'mono')">
-                                <div class="icon">✒️</div>
+                                <div class="icon-box mono">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="M2 15h10"/><path d="M2 18h6"/></svg>
+                                </div>
                                 <h3>Monocromático</h3>
-                                <p>Eficiencia pura. Blanco y negro es todo lo que necesito.</p>
+                                <p>Facturas, contratos y documentos administrativos.</p>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Question 2 -->
+                <!-- Question 2: Volume/Speed -->
                 <div class="step" id="step-2">
                     <div class="question-card">
-                        <span class="step-indicator">Paso 2 de 2</span>
-                        <h2>¿A qué velocidad se mueve tu negocio?</h2>
+                        <h2>¿Cuál es tu volumen mensual estimado?</h2>
                         <div class="options-grid">
                             <button class="option-btn" onclick="selectOption('speed', 'low')">
-                                <div class="icon">🐢</div>
-                                <h3>Paso Firme</h3>
-                                <p>Volumen moderado. Calidad sobre cantidad masiva (25-30 ppm).</p>
+                                <div class="icon-box">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </div>
+                                <h3>Estándar</h3>
+                                <p>Menos de 10,000 impresiones. Flujo de trabajo regular.</p>
                             </button>
                             <button class="option-btn" onclick="selectOption('speed', 'high')">
-                                <div class="icon">🚀</div>
-                                <h3>Velocidad Luz</h3>
-                                <p>Alto volumen de impresión. Necesito rapidez (35-65 ppm).</p>
+                                <div class="icon-box">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 13 9 20 9"/><path d="M13 21H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/><path d="M2 11h11"/><path d="M2 15h9"/><path d="M20 12v3"/><path d="M23 15h-3"/><path d="M20 12l3 3"/><path d="M20 15l3-3"/></svg>
+                                </div>
+                                <h3>Alto Volumen</h3>
+                                <p>Más de 10,000 impresiones. Necesito máxima velocidad.</p>
                             </button>
                         </div>
                     </div>
@@ -61,7 +76,7 @@ import Gachapon from '../components/Gachapon.astro';
                 <div class="step" id="step-gachapon">
                     <div class="gachapon-wrapper">
                         <h2>¡Resultados listos!</h2>
-                        <p class="instruction">Haz clic en la máquina para obtener tu modelo ideal</p>
+                        <p class="instruction">Gira la perilla para revelar tu Arivia ideal</p>
                         <div id="gachapon-trigger">
                             <Gachapon id="my-gachapon" />
                         </div>
@@ -73,7 +88,7 @@ import Gachapon from '../components/Gachapon.astro';
                     <div class="result-card">
                         <div class="result-content-grid">
                             <div class="result-text">
-                                <div class="badge">TU MEJOR OPCIÓN</div>
+                                <div class="badge" id="result-badge">TU MEJOR OPCIÓN</div>
                                 <h2 id="family-title">Familia X</h2>
                                 <p id="model-names" class="model-names">Modelos: A, B, C</p>
                                 
@@ -90,8 +105,8 @@ import Gachapon from '../components/Gachapon.astro';
                         </div>
                         
                         <div class="actions">
-                            <a href="/#contact" class="btn-primary">Solicitar Cotización</a>
-                            <button class="btn-text" onclick="resetSurvey()">Volver a jugar</button>
+                            <a href="/contacto" class="btn-primary">Solicitar Cotización</a>
+                            <button class="btn-text" onclick="resetSurvey()">Volver a empezar</button>
                         </div>
                     </div>
                 </div>
@@ -100,59 +115,68 @@ import Gachapon from '../components/Gachapon.astro';
     </main>
 </Layout>
 
-<script>
+<script define:vars={{ products }}>
     // State
     const surveyState = {
         type: null, // 'color' | 'mono'
         speed: null // 'low' | 'high'
     };
 
-    // Data based on user prompt
-    const recommendations = {
-        'color-low': {
-            family: 'Familia 1 (C21)',
-            models: 'Arivia C2125, Arivia C2130',
-            specs: ['Hasta 250 gr', 'Hasta 80 ipm', 'Una bandeja incluida', 'Velocidad: 25-30 ppm'],
-            image: '/C2125.png'
-        },
-        'color-high': {
-            family: 'Familia 2 (C31/C41)',
-            models: 'Arivia C3135, C3145, C4155, C4165',
-            specs: ['Hasta 300 gr', 'Hasta 270 ipm', 'Equipos a Piso', 'Alta productividad'],
-            image: '/C4165%20(1).png'
-        },
-        'mono-low': {
-            family: 'Familia 3 (M21/M31)',
-            models: 'Arivia M2125, M2130, M3135',
-            specs: ['Hasta 80 ipm', 'Reciclado de tóner (M3135)', 'Ideal para oficina eficiente'],
-            image: '/M3135%20(2).png'
-        },
-        'mono-high': {
-            family: 'Familia 4 (M31/M41)',
-            models: 'Arivia M3145, Arivia M4155',
-            specs: ['Hasta 160 ipm', 'Equipos a piso', 'Alto rendimiento monocromático'],
-            image: '/M4155%20(1).png'
-        }
+    // Image mapping
+    const imageMap = {
+        'color-entry': '/C2125.png',
+        'color-high': '/C4165%20(1).png',
+        'mono-entry': '/M3135%20(2).png',
+        'mono-high': '/M4155%20(1).png'
     };
 
-    // Functions attached to window for inline onclicks (simple approach) or event listeners
-    // We use explicit window assignment for inline handlers in Astro scripts if not using define:vars
-    
+    // Transform products array to recommendations object
+    const recommendations = {};
+    products.forEach(p => {
+        const speedKey = p.category === 'Entry' ? 'low' : 'high';
+        const key = `${p.type.toLowerCase()}-${speedKey}`;
+        
+        const specsDisplay = [
+            `Velocidad: ${p.specs.speed}`,
+            `Escaneo: ${p.specs.scanSpeed}`, 
+            ...(p.specs.features || [])
+        ];
+
+        recommendations[key] = {
+            family: p.seriesName,
+            models: `Modelos: ${p.models.join(', ')}`,
+            specs: specsDisplay,
+            image: imageMap[p.id] || '',
+            categoryLabel: p.isFloor ? 'EQUIPO A PISO' : (p.isCompact ? 'DISEÑO COMPACTO' : 'TU MEJOR OPCIÓN')
+        };
+    });
+
+    const updateProgress = (step) => {
+        const progressBar = document.getElementById('progress-bar');
+        const stepNumber = document.getElementById('step-number');
+        // Total steps = 3 (Q1, Q2, Gachapon)
+        const percentage = ((step - 1) / 2) * 100;
+        
+        if (progressBar) progressBar.style.width = `${percentage}%`;
+        if (stepNumber) stepNumber.textContent = step > 2 ? '3' : step;
+    };
+
     window.selectOption = (category, value) => {
         surveyState[category] = value;
         
         if (category === 'type') {
             document.getElementById('step-1').classList.remove('active');
+            updateProgress(2);
             setTimeout(() => {
                 document.getElementById('step-1').style.display = 'none';
                 document.getElementById('step-2').style.display = 'block';
-                // Small delay to allow display block to apply before opacity transition
                 requestAnimationFrame(() => {
                     document.getElementById('step-2').classList.add('active');
                 });
             }, 500);
         } else if (category === 'speed') {
             document.getElementById('step-2').classList.remove('active');
+            updateProgress(3);
             setTimeout(() => {
                 document.getElementById('step-2').style.display = 'none';
                 document.getElementById('step-gachapon').style.display = 'block';
@@ -167,29 +191,27 @@ import Gachapon from '../components/Gachapon.astro';
     const gachaponEl = document.getElementById('my-gachapon');
     const trigger = document.getElementById('gachapon-trigger');
 
-    trigger.addEventListener('click', () => {
-        if(gachaponEl.classList.contains('spinning')) return;
+    if (trigger && gachaponEl) {
+        trigger.addEventListener('click', () => {
+            if(gachaponEl.classList.contains('spinning')) return;
 
-        // 1. Shake and Spin
-        gachaponEl.classList.add('spinning');
-        gachaponEl.classList.add('shaking');
+            gachaponEl.classList.add('spinning');
+            gachaponEl.classList.add('shaking');
 
-        // 2. Stop shake, keep spin for a bit, then pop
-        setTimeout(() => {
-            gachaponEl.classList.remove('shaking');
-            
-            // Pop the ball
-            const ball = gachaponEl.querySelector('.result-ball');
-            ball.classList.remove('hidden');
-            setTimeout(() => ball.classList.add('popped'), 100);
-
-            // Show Result Card after animation
             setTimeout(() => {
-                showResult();
-            }, 1500);
+                gachaponEl.classList.remove('shaking');
+                const ball = gachaponEl.querySelector('.result-ball');
+                if(ball) {
+                    ball.classList.remove('hidden');
+                    setTimeout(() => ball.classList.add('popped'), 100);
+                }
 
-        }, 1000);
-    });
+                setTimeout(() => {
+                    showResult();
+                }, 1500);
+            }, 1000);
+        });
+    }
 
     function showResult() {
         const key = `${surveyState.type}-${surveyState.speed}`;
@@ -201,45 +223,52 @@ import Gachapon from '../components/Gachapon.astro';
             const imgEl = document.getElementById('result-img');
             imgEl.src = data.image;
             
+            const badgeEl = document.getElementById('result-badge');
+            if(badgeEl) badgeEl.textContent = data.categoryLabel;
+
             const list = document.getElementById('specs-list');
             list.innerHTML = data.specs.map(s => `<li>${s}</li>`).join('');
             
             document.getElementById('step-gachapon').classList.remove('active');
-             setTimeout(() => {
+            setTimeout(() => {
                 document.getElementById('step-gachapon').style.display = 'none';
                 document.getElementById('step-result').style.display = 'block';
                  requestAnimationFrame(() => {
                      document.getElementById('step-result').classList.add('active');
+                     // Update progress to full? or hide it? Let's keep it full.
+                     const progressBar = document.getElementById('progress-bar');
+                     if(progressBar) progressBar.style.width = '100%';
                  });
             }, 500);
         }
     }
 
     window.resetSurvey = () => {
-        // Reset UI
         document.getElementById('step-result').classList.remove('active');
         document.getElementById('step-result').style.display = 'none';
         
-        // Reset Gachapon
-        gachaponEl.classList.remove('spinning');
-        const ball = gachaponEl.querySelector('.result-ball');
-        ball.classList.remove('popped');
-        ball.classList.add('hidden');
+        if (gachaponEl) {
+            gachaponEl.classList.remove('spinning');
+            const ball = gachaponEl.querySelector('.result-ball');
+            if(ball) {
+                ball.classList.remove('popped');
+                ball.classList.add('hidden');
+            }
+        }
 
-        // Reset Steps
         document.getElementById('step-1').style.display = 'block';
+        updateProgress(1); // Reset progress
         setTimeout(() => document.getElementById('step-1').classList.add('active'), 50);
 
         surveyState.type = null;
         surveyState.speed = null;
     };
     
-    // Initial State Check
     document.addEventListener('DOMContentLoaded', () => {
-        // Ensure only step 1 is visible
         document.getElementById('step-2').style.display = 'none';
         document.getElementById('step-gachapon').style.display = 'none';
         document.getElementById('step-result').style.display = 'none';
+        updateProgress(1);
     });
 </script>
 
@@ -247,11 +276,12 @@ import Gachapon from '../components/Gachapon.astro';
     /* Page Layout */
     .survey-page {
         min-height: 100vh;
-        padding-top: 100px;
+        padding-top: 50px; /* Reduced padding top */
         display: flex;
         justify-content: center;
         align-items: flex-start;
         font-family: var(--font-body, sans-serif);
+        padding-bottom: 5rem;
     }
 
     .content-wrapper {
@@ -262,30 +292,59 @@ import Gachapon from '../components/Gachapon.astro';
         z-index: 2;
     }
 
+    /* Progress Bar */
+    .progress-container {
+        width: 100%;
+        max-width: 400px;
+        height: 8px;
+        background: rgba(0,0,0,0.1);
+        border-radius: 10px;
+        margin: 0 auto 3rem;
+        position: relative;
+        overflow: visible;
+    }
+    
+    .progress-bar {
+        height: 100%;
+        background: var(--accent-color, #0066ff);
+        border-radius: 10px;
+        transition: width 0.5s ease;
+        position: relative;
+    }
+
+    .steps-count {
+        position: absolute;
+        right: 0;
+        top: -25px;
+        font-size: 0.9rem;
+        color: #666;
+        font-weight: 600;
+    }
+
     /* Header */
     .survey-header {
-        margin-bottom: 3rem;
+        margin-bottom: 2rem;
     }
 
     .survey-header h1 {
         font-size: clamp(2rem, 5vw, 3.5rem);
-        margin-bottom: 1rem;
+        margin-bottom: 0.5rem;
         color: var(--text-color, #1a1a1d);
         font-family: var(--font-titles, sans-serif);
     }
 
     .gradient-text {
-        background: linear-gradient(135deg, var(--accent-color, #0066ff) 0%, #556270 100%);
+        background: linear-gradient(135deg, var(--accent-color, #0066ff) 0%, #00c6ff 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
 
-    /* Steps & Transition */
+    /* Steps */
     .step {
         opacity: 0;
         transform: translateY(20px);
         transition: opacity 0.5s ease, transform 0.5s ease;
-        display: none; /* Controlled by JS */
+        display: none;
     }
 
     .step.active {
@@ -297,32 +356,31 @@ import Gachapon from '../components/Gachapon.astro';
     /* Cards */
     .question-card, .result-card {
         background: rgba(255, 255, 255, 0.95);
-        padding: 3rem;
+        padding: 2.5rem;
         border-radius: 20px;
         box-shadow: 0 10px 40px rgba(0,0,0,0.08);
         border: 1px solid rgba(0,0,0,0.05);
         backdrop-filter: blur(10px);
     }
-
-    .step-indicator {
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-size: 0.8rem;
-        color: #999;
-        margin-bottom: 1rem;
-        display: block;
+    
+    .question-card h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-color);
     }
 
     .options-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        margin-top: 2rem;
+        gap: 1.5rem;
     }
 
     @media (max-width: 600px) {
         .options-grid {
             grid-template-columns: 1fr;
+        }
+        .question-card {
+            padding: 1.5rem;
         }
     }
 
@@ -330,11 +388,15 @@ import Gachapon from '../components/Gachapon.astro';
         background: #fcfcfc;
         border: 2px solid transparent;
         border-radius: 15px;
-        padding: 2rem;
+        padding: 2rem 1.5rem;
         cursor: pointer;
         transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         text-align: center;
         box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
     }
 
     .option-btn:hover {
@@ -343,9 +405,22 @@ import Gachapon from '../components/Gachapon.astro';
         box-shadow: 0 8px 25px rgba(0, 102, 255, 0.15);
     }
 
-    .icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
+    .icon-box {
+        width: 80px;
+        height: 80px;
+        background: #eff6ff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.2rem;
+        color: var(--accent-color);
+        transition: background 0.3s;
+    }
+    
+    .option-btn:hover .icon-box {
+        background: var(--accent-color);
+        color: white;
     }
 
     .option-btn h3 {
@@ -391,18 +466,17 @@ import Gachapon from '../components/Gachapon.astro';
             grid-template-columns: 1fr;
         }
         .result-image-container {
-            order: -1;
             height: 250px;
         }
     }
     
     .result-text {
-        padding: 3rem;
+        padding: 2.5rem;
         text-align: left;
     }
     
     .result-image-container {
-        background: #f4f6f9;
+        background: #f0f4f8;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -413,120 +487,49 @@ import Gachapon from '../components/Gachapon.astro';
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        mix-blend-mode: multiply;
     }
     
     .badge {
-        background: var(--text-color, #333);
-        color: white;
         display: inline-block;
-        padding: 0.5rem 1rem;
-        border-radius: 50px;
-        font-size: 0.8rem;
-        font-weight: bold;
+        background: var(--accent-color);
+        color: white;
+        padding: 0.25rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
         margin-bottom: 1rem;
-    }
-
-    .model-names {
-        font-size: 1.2rem;
-        font-weight: 500;
-        color: var(--accent-color, #0066ff);
-        margin-bottom: 2rem;
-        font-family: var(--font-titles, sans-serif);
-    }
-
-    .specs-box {
-        background: rgba(0, 102, 255, 0.05);
-        padding: 1.5rem;
-        border-radius: 10px;
-        margin: 2rem 0;
-        text-align: left;
-    }
-
-    .specs-box ul {
-        list-style: none;
-        padding: 0;
-    }
-    
-    .specs-box li {
-        padding: 0.5rem 0;
-        border-bottom: 1px solid rgba(0,0,0,0.05);
-        display: flex;
-        align-items: center;
-        color: #555;
-    }
-    
-    .specs-box li::before {
-        content: "✓";
-        color: #2ecc71;
-        margin-right: 10px;
-        font-weight: bold;
+        letter-spacing: 1px;
     }
 
     .actions {
-        padding: 2rem;
-        background: #fafafa;
+        padding: 1.5rem 2.5rem;
         border-top: 1px solid #eee;
         display: flex;
-        align-items: center;
-        justify-content: center;
         gap: 1.5rem;
+        align-items: center;
     }
-
+    
     .btn-primary {
-        background: var(--accent-color, #0066ff);
+        background: var(--accent-color);
         color: white;
-        padding: 1rem 2rem;
         text-decoration: none;
-        border-radius: 50px;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
         font-weight: 600;
-        display: inline-block;
-        transition: transform 0.2s;
-        box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        transition: background 0.2s;
     }
     
     .btn-primary:hover {
-        transform: translateY(-2px);
+        background: #0052cc;
     }
-
+    
     .btn-text {
         background: none;
         border: none;
         color: #666;
-        margin-left: 1rem;
         cursor: pointer;
+        font-size: 0.95rem;
         text-decoration: underline;
-        font-family: inherit;
-    }
-
-    /* Background Ornaments */
-    .page-background {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        opacity: 0.5;
-        overflow: hidden;
-    }
-    
-    .ornament {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(80px);
-    }
-    
-    .ornament-1 {
-        width: 400px;
-        height: 400px;
-        background: rgba(0, 102, 255, 0.1);
-        top: -100px;
-        left: -100px;
-    }
-    
-    .ornament-2 {
-        width: 300px;
-        height: 300px;
-        background: rgba(255, 255, 255, 0.8);
-        bottom: -50px;
-        right: -50px;
     }
 </style>

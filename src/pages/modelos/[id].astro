@@ -1,0 +1,342 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { products } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map(product => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<Layout title={`${product.seriesName} | Katun Arivia`}>
+    <div class="page-background">
+        <div class="ornament ornament-1"></div>
+        <div class="ornament ornament-2"></div>
+    </div>
+
+    <main class="detail-page">
+        <div class="container">
+            <a href="/modelos" class="back-link">← Volver al Catálogo</a>
+            
+            <div class="product-header">
+                <div class="lottie-container" id="lottie-brain"></div>
+                <h1 class="product-title">{product.seriesName}</h1>
+                <div class="badges">
+                    <span class={`type-badge ${product.type.toLowerCase()}`}>{product.type} Series</span>
+                    <span class="category-badge">{product.category} Performance</span>
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <div class="image-section">
+                    <div class="image-card">
+                        <div class="glow-effect"></div>
+                        <img src={product.image} alt={product.seriesName} transition:name={`image-${product.id}`} />
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <p class="description">{product.description}</p>
+                    
+                    <div class="specs-panel">
+                        <h3>Especificaciones Técnicas</h3>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <span class="label">Velocidad de Impresión</span>
+                                <span class="value">{product.specs.speed}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="label">Velocidad de Escaneo</span>
+                                <span class="value">{product.specs.scanSpeed}</span>
+                            </div>
+                            {product.specs.capacity && (
+                                <div class="spec-item">
+                                    <span class="label">Capacidad de Papel</span>
+                                    <span class="value">{product.specs.capacity}</span>
+                                </div>
+                            )}
+                             {product.specs.resolution && (
+                                <div class="spec-item">
+                                    <span class="label">Resolución</span>
+                                    <span class="value">{product.specs.resolution}</span>
+                                </div>
+                            )}
+                             {product.specs.screen && (
+                                <div class="spec-item">
+                                    <span class="label">Interfaz</span>
+                                    <span class="value">{product.specs.screen}</span>
+                                </div>
+                            )}
+                        </div>
+                        
+                        <div class="features-list">
+                            <h4>Características Destacadas:</h4>
+                            <ul>
+                                {product.specs.features?.map(feature => (
+                                    <li>{feature}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                         {product.brochureUrl ? (
+                            <a href={product.brochureUrl} class="btn-primary" download>
+                                <span class="icon">⬇</span> Descargar Brochure Oficial
+                            </a>
+                        ) : (
+                            <button class="btn-disabled" disabled>Brochure No Disponible</button>
+                        )}
+                        <a href="/contacto" class="btn-secondary">Solicitar Cotización</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</Layout>
+
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const animationContainer = document.getElementById('lottie-brain');
+        // @ts-ignore
+        if (animationContainer && window.lottie) {
+            animationContainer.innerHTML = ''; // Clear previous animation if any
+            // @ts-ignore
+            window.lottie.loadAnimation({
+                container: animationContainer,
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: '/svg/cerebro.json' 
+            });
+        }
+    });
+</script>
+
+<style>
+    .detail-page {
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 80px;
+        font-family: var(--font-body, sans-serif);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 2rem;
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    .back-link:hover {
+        color: var(--accent-color);
+    }
+
+    .product-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .lottie-container {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+    }
+
+    .product-title {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        font-family: var(--font-titles, sans-serif);
+        color: #1a1a1d;
+    }
+
+    .badges {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .type-badge, .category-badge {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .type-badge.color { background: rgba(0, 102, 255, 0.1); color: var(--accent-color); }
+    .type-badge.mono { background: #eee; color: #333; }
+    .category-badge { border: 1px solid #ddd; color: #666; }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    .image-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .image-card img {
+        width: 100%;
+        height: auto;
+        position: relative;
+        z-index: 2;
+        transition: transform 0.3s;
+    }
+
+    .image-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .glow-effect {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(0,102,255,0.2) 0%, rgba(0,0,0,0) 70%);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+    }
+
+    .info-section {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .description {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #444;
+    }
+
+    .specs-panel {
+        background: rgba(255,255,255,0.8);
+        border: 1px solid rgba(0,0,0,0.05);
+        padding: 2rem;
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+    }
+
+    .specs-panel h3 {
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .specs-grid {
+        display: grid;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .spec-item {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 0.5rem;
+    }
+
+    .spec-item .label { color: #666; }
+    .spec-item .value { font-weight: 600; color: #111; }
+
+    .features-list h4 { margin-bottom: 0.5rem; font-size: 1rem; color: #333; }
+    .features-list ul { padding-left: 1.2rem; color: #555; }
+    .features-list li { margin-bottom: 0.3rem; }
+
+    .action-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .btn-primary {
+        background: var(--accent-color);
+        color: white;
+        text-align: center;
+        padding: 1rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .btn-primary:hover { background: #0056d6; }
+
+    .btn-secondary {
+        background: transparent;
+        color: #555;
+        border: 1px solid #ccc;
+        text-align: center;
+        padding: 1rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-disabled {
+        background: #e0e0e0;
+        color: #999;
+        border: none;
+        padding: 1rem;
+        border-radius: 8px;
+        cursor: not-allowed;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+    .page-background {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+    
+    .ornament {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+    }
+    .ornament-1 { width: 500px; height: 500px; background: rgba(0, 102, 255, 0.05); top: -100px; right: 0; }
+    .ornament-2 { width: 300px; height: 300px; background: rgba(0, 102, 255, 0.08); bottom: 0; left: -50px; }
+</style>

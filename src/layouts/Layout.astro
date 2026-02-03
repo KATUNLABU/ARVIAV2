@@ -6,6 +6,8 @@ interface Props {
 
 const { title, description } = Astro.props;
 import '../styles/global.css';
+import { ViewTransitions } from 'astro:transitions';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 ---
 
 <!doctype html>
@@ -18,8 +20,9 @@ import '../styles/global.css';
 		<meta name="generator" content={Astro.generator} />
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 		<title>{title}</title>
+        <ViewTransitions />
 	</head>
 	<body>
     <nav>
@@ -30,19 +33,26 @@ import '../styles/global.css';
         
         <button class="mobile-menu-btn" aria-label="Menu">
             <span></span>
-            <span></span>
+            <span></span>   
             <span></span>
         </button>
 
         <div class="nav-links">
             <a href="/">INICIO</a>
+            <a href="/modelos">CATÁLOGO</a>
             <a href="/que-arivia-comprar">TU ARIVIA IDEAL</a>
             <a href="/contacto">CONTACTO</a>
         </div>
         <a href="/contacto" class="nav-btn">CONSULTORÍA TCO</a>
     </nav>
+    <div class="layout-spacer"></div>
+    <Breadcrumbs />
 	<slot />
     
+    <footer class="security-banner">
+        <p>🔒 Seguridad Certificada: Chip TPM 2.0  |  🌱 Sustentabilidad: Programa Imprímelo, Plántalo</p>
+    </footer>
+
     <script>
         // Mobile Menu Logic
         const mobileBtn = document.querySelector('.mobile-menu-btn');

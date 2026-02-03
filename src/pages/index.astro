@@ -4,7 +4,8 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="KATUN ARIVIA | Business Printing Solutions">
 	
-    <canvas id="webgl"></canvas>
+    <!-- 3D Element Removed -->
+    <!-- <canvas id="webgl"></canvas> -->
 
     <div class="scroll-container">
         <!-- HERO SECTION -->
@@ -24,8 +25,8 @@ import Layout from '../layouts/Layout.astro';
                 <h1>La Nueva Era de Impresión Multifuncional Rentable.</h1>
                 <p class="subtitle">No estamos reinventando la industria, solo la hacemos más rentable, confiable y accesible para tu negocio.</p>
                 <div class="cta-group">
-                    <button class="btn primary">Descarga el catálogo</button>
-                    <button class="btn secondary">Solicita consultoría</button>
+                    <a href="#portfolio" class="btn primary">Ver Modelos</a>
+                    <a href="/contacto" class="btn secondary">Solicita consultoría</a>
                 </div>
             </div>
         </section>
@@ -75,41 +76,66 @@ import Layout from '../layouts/Layout.astro';
         <section id="portfolio" class="portfolio-section">
             <div class="container">
                 <h2>PORTAFOLIO INTELIGENTE</h2>
-                <p class="section-sub">11 Modelos A3 Diseñados para Cada Necesidad</p>
+                <p class="section-sub">Selección de Modelos A3 para Cada Necesidad</p>
                 
                 <div class="portfolio-grid">
-                    <!-- Color Series -->
-                    <div class="p-card">
-                        <div class="p-tag">COLOR SERIES</div>
-                        <h3>ARIVIA C-SERIES</h3>
-                        <ul class="specs-list">
-                            <li>Modelos: C2125, C2130, C3135</li>
-                            <li>Modelos High: C3145, C4155, C4165</li>
-                            <li>Resolución: 1200 x 2400 dpi</li>
-                            <li>Soporte: Papel hasta 300g</li>
-                        </ul>
-                        <button class="btn-small">Ver Modelos</button>
-                    </div>
-
-                    <!-- Mono Series -->
+                    
+                    <!-- TARJETA 1 (Eficiencia Monocromo) -->
                     <div class="p-card">
                         <div class="p-tag">MONO SERIES</div>
-                        <h3>ARIVIA M-SERIES</h3>
+                        <img src="/M3135 (2).png" alt="M2125-M3135" class="p-image" />
+                        <h3>Serie M2125-M3135</h3>
                         <ul class="specs-list">
-                            <li>Modelos: M2125, M2130, M3135</li>
-                            <li>Modelos High: M3145, M4155</li>
-                            <li>Alta eficiencia en B/N</li>
-                            <li>Diseño Robusto</li>
+                            <li>Tipo: A3 Monocromo multifunción</li>
+                            <li>Escaneo: Hasta 80 ipm</li>
+                            <li>Ideal para: PYMES y oficinas eficientes</li>
+                            <li>Diseño compacto de alta productividad</li>
                         </ul>
-                        <button class="btn-small">Ver Modelos</button>
+                        <a href="/contacto" class="btn-small">COTIZAR MODELO</a>
                     </div>
 
-                    <!-- Future -->
-                    <div class="p-card highlight">
-                        <div class="p-tag">COMING SOON</div>
-                        <h3>LÍNEA A4</h3>
-                        <p>Lanzamiento a principios de 2026. La misma potencia, tamaño compacto.</p>
+                    <!-- TARJETA 2 (Alto Volumen Monocromo) -->
+                    <div class="p-card">
+                        <div class="p-tag">MONO HIGH SPEED</div>
+                        <img src="/M4155 (1).png" alt="M3145-M4155" class="p-image" />
+                        <h3>Serie M3145-M4155</h3>
+                        <ul class="specs-list">
+                            <li>Velocidad: Hasta 55 ppm</li>
+                            <li>Capacidad: Entrada máx. 3,200 hojas</li>
+                            <li>Escaneo: Dual Scanner 160 ipm</li>
+                            <li>Rendimiento para altos volúmenes</li>
+                        </ul>
+                        <a href="/contacto" class="btn-small">COTIZAR MODELO</a>
                     </div>
+
+                    <!-- TARJETA 3 (Color Profesional) -->
+                    <div class="p-card">
+                        <div class="p-tag">COLOR SERIES</div>
+                        <img src="/C2125.png" alt="C2125-C2130" class="p-image" />
+                        <h3>Serie C2125-C2130</h3>
+                        <ul class="specs-list">
+                            <li>Resolución: 1200 x 2400 DPI</li>
+                            <li>Interfaz: Pantalla táctil de 7"</li>
+                            <li>Calidad: Impresión color brillante</li>
+                            <li>Perfecto para marketing interno</li>
+                        </ul>
+                        <a href="/contacto" class="btn-small">COTIZAR MODELO</a>
+                    </div>
+
+                    <!-- TARJETA 4 (Producción Color) -->
+                    <div class="p-card highlight">
+                        <div class="p-tag">COLOR PRODUCTION</div>
+                        <img src="/C4165 (1).png" alt="C3135-C4165" class="p-image" />
+                        <h3>Serie C3135-C4165</h3>
+                        <ul class="specs-list">
+                            <li>Velocidad: Hasta 65 ppm</li>
+                            <li>Escaneo: Hasta 270 ipm</li>
+                            <li>Finalizadores: Folletos y grapado</li>
+                            <li>Máxima potencia para artes gráficas</li>
+                        </ul>
+                        <a href="/contacto" class="btn-small">COTIZAR MODELO</a>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -119,18 +145,21 @@ import Layout from '../layouts/Layout.astro';
             <div class="container">
                 <div class="specs-layout">
                     <div class="specs-text">
-                        <h2>TECNOLOGÍA Y RENDIMIENTO</h2>
+                        <h2>TECNOLOGÍA AVANZADA</h2>
+                        
                         <div class="spec-item">
-                            <h4>VELOCIDAD EXTREMA</h4>
-                            <p>Escaneo de hasta 270 ipm. Alimentador de un solo paso en todos los modelos.</p>
+                            <h4>SEGURIDAD CORPORATIVA</h4>
+                            <p>Chip TPM 2.0 integrado y cifrado SSL/TLS para máxima protección de redes y documentos confidenciales.</p>
                         </div>
+                        
                         <div class="spec-item">
-                            <h4>VERSATILIDAD DE MEDIOS</h4>
-                            <p>Imprime sobre adhesivos, etiquetas y banners de forma sencilla.</p>
+                            <h4>INNOVACIÓN SOSTENIBLE</h4>
+                            <p>Programa PrintReleaf™ (1 árbol x 8,333 págs) y Tóner de punto de fusión ultra bajo para reducir huella de carbono.</p>
                         </div>
+                        
                         <div class="spec-item">
-                            <h4>SOSTENIBILIDAD</h4>
-                            <p>Sistemas avanzados de reciclado de tóner integrados.</p>
+                            <h4>VELOCIDAD DE RESPUESTA</h4>
+                            <p>Tecnología IH (Calentamiento por Inducción) que deja el equipo listo para imprimir en menos de 30 segundos.</p>
                         </div>
                     </div>
                     <div class="specs-visual">
@@ -171,316 +200,128 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <script>
-    import * as THREE from 'three';
-    import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
     import { gsap } from 'gsap';
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
     // Register GSAP plugins
     gsap.registerPlugin(ScrollTrigger);
 
-    // --- Mobile Menu Logic ---
-    const menuBtn = document.querySelector('.mobile-menu-btn');
-    const navLinks = document.querySelector('.nav-links');
-    const links = document.querySelectorAll('.nav-links a');
+    document.addEventListener('astro:page-load', () => {
+        // --- Mobile Menu Logic ---
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-links a');
 
-    if (menuBtn && navLinks) {
-        menuBtn.addEventListener('click', () => {
-            menuBtn.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
+        if (menuBtn && navLinks) {
+            // Remove previous event listeners to avoid duplication if re-running
+            const newMenuBtn = menuBtn.cloneNode(true);
+            if(menuBtn.parentNode) menuBtn.parentNode.replaceChild(newMenuBtn, menuBtn);
+            
+            const menuBtnRef = document.querySelector('.mobile-menu-btn'); // Re-select
 
-        // Close menu when a link is clicked
-        links.forEach(link => {
-            link.addEventListener('click', () => {
-                menuBtn.classList.remove('active');
-                navLinks.classList.remove('active');
+            menuBtnRef?.addEventListener('click', () => {
+                menuBtnRef.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when a link is clicked
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if(menuBtnRef) menuBtnRef.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+
+        // --- Dot Grid Mouse Effect ---
+        const cards = document.querySelectorAll('.h-card');
+        cards.forEach(card => {
+            (card as HTMLElement).addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                (card as HTMLElement).style.setProperty('--x', `${x}px`);
+                (card as HTMLElement).style.setProperty('--y', `${y}px`);
             });
         });
-    }
-
-    // --- Three.js Setup ---
-    const canvas = document.querySelector('#webgl') as HTMLCanvasElement;
-    if (canvas) {
-        const scene = new THREE.Scene();
-
-        // Detect mobile device
-        const isMobile = window.innerWidth < 768;
-
-        // Camera setup
-        const sizes = {
-            width: window.innerWidth,
-            height: window.innerHeight
-        };
-        const camera = new THREE.PerspectiveCamera(isMobile ? 60 : 75, sizes.width / sizes.height, 0.1, 100);
-        camera.position.z = isMobile ? 3.5 : 2.8; // Más lejos en móvil para ver mejor el modelo
-        scene.add(camera);
-
-        // Renderer setup
-        const renderer = new THREE.WebGLRenderer({
-            canvas: canvas,
-            alpha: true, // Transparent background to blend with CSS
-            antialias: !isMobile // Desactivar antialiasing en móvil para mejor rendimiento
-        });
-        renderer.setSize(sizes.width, sizes.height);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
-
-        // --- Lighting for "Tech" feel (Dark Blue) ---
-        const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 1.2 : 1);
-        scene.add(ambientLight);
-
-        // Main Blue Light
-        const blueSpotLight = new THREE.SpotLight(0x0055ff, isMobile ? 25 : 35);
-        blueSpotLight.position.set(2, 5, 5);
-        blueSpotLight.angle = Math.PI / 4;
-        blueSpotLight.penumbra = 0.5;
-        scene.add(blueSpotLight);
-
-        // Secondary Blue Light (Fill)
-        const fillLight = new THREE.PointLight(0x00aaff, isMobile ? 15 : 20);
-        fillLight.position.set(-3, -2, 3);
-        scene.add(fillLight);
-
-        // Back Rim Light (for silhouette)
-        const rimLight = new THREE.DirectionalLight(0xffffff, isMobile ? 6 : 8);
-        rimLight.position.set(0, 3, -5);
-        scene.add(rimLight);
-        
-        // Additional front light for better visibility
-        const frontLight = new THREE.DirectionalLight(0xffffff, isMobile ? 4 : 6);
-        frontLight.position.set(0, 2, 5);
-        scene.add(frontLight);
-
-        // --- Load GLB Model ---
-        const loader = new GLTFLoader();
-        let model: THREE.Group | null = null;
-
-        loader.load(
-            '/Arivia.glb', 
-            (gltf) => {
-                model = gltf.scene;
-                
-                // Center the model
-                const box = new THREE.Box3().setFromObject(model);
-                const center = box.getCenter(new THREE.Vector3());
-                model.position.sub(center); // Center at (0,0,0)
-
-                // Ajustar escala según dispositivo
-                if (isMobile) {
-                    model.scale.set(0.7, 0.7, 0.7); // Más pequeño en móvil
-                    model.position.y = -0.3; // Bajar un poco en móvil
-                } else if (window.innerWidth < 1024) {
-                    model.scale.set(0.85, 0.85, 0.85); // Tablet
-                } else {
-                    model.scale.set(1, 1, 1); // Desktop tamaño normal
-                }
-
-                scene.add(model);
-
-                // Animación profesional de impresora en funcionamiento
-                const printerTimeline = gsap.timeline({ repeat: -1 });
-                
-                if (!isMobile) {
-                    // Desktop: Animación completa y detallada
-                    printerTimeline
-                        // Rotación lenta en Y para mostrar el producto (360° en 25 segundos)
-                        .to(model.rotation, {
-                            y: Math.PI * 2,
-                            duration: 25,
-                            ease: "none"
-                        }, 0)
-                        // Movimiento sutil vertical (simulando bandeja de papel)
-                        .to(model.position, {
-                            y: 0.08,
-                            duration: 2,
-                            ease: "power1.inOut",
-                            repeat: -1,
-                            yoyo: true
-                        }, 0)
-                        // Inclinación muy sutil en X (como si estuviera procesando)
-                        .to(model.rotation, {
-                            x: 0.03,
-                            duration: 3,
-                            ease: "sine.inOut",
-                            repeat: -1,
-                            yoyo: true
-                        }, 0)
-                        // Efecto de "respiración" muy sutil en escala
-                        .to(model.scale, {
-                            x: 1.02,
-                            y: 1.02,
-                            z: 1.02,
-                            duration: 4,
-                            ease: "sine.inOut",
-                            repeat: -1,
-                            yoyo: true
-                        }, 0);
-                } else {
-                    // Móvil: Animación simplificada para rendimiento
-                    printerTimeline
-                        // Rotación lenta
-                        .to(model.rotation, {
-                            y: Math.PI * 2,
-                            duration: 30,
-                            ease: "none"
-                        }, 0)
-                        // Solo movimiento vertical sutil
-                        .to(model.position, {
-                            y: model.position.y + 0.05,
-                            duration: 2.5,
-                            ease: "power1.inOut",
-                            repeat: -1,
-                            yoyo: true
-                        }, 0);
-                }
-                
-                // Scroll rotation hook
-                // rotateModel(); // Disabled scroll rotation
-            },
-            undefined,
-            (error) => {
-                console.error('An error occurred loading the model:', error);
-            }
-        );
-
-        // --- Resize Handler ---
-        window.addEventListener('resize', () => {
-            // Update sizes
-            sizes.width = window.innerWidth;
-            sizes.height = window.innerHeight;
-
-            // Update camera
-            camera.aspect = sizes.width / sizes.height;
-            camera.updateProjectionMatrix();
-
-            // Update renderer
-            const newIsMobile = window.innerWidth < 768;
-            renderer.setSize(sizes.width, sizes.height);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, newIsMobile ? 1.5 : 2));
-            
-            // Ajustar cámara según nuevo tamaño
-            if (newIsMobile) {
-                camera.fov = 60;
-                camera.position.z = 3.5;
-            } else {
-                camera.fov = 75;
-                camera.position.z = 2.8;
-            }
-            camera.updateProjectionMatrix();
-            
-            // Ajustar escala del modelo si existe
-            if (model) {
-                if (newIsMobile) {
-                    model.scale.set(0.7, 0.7, 0.7);
-                    model.position.y = -0.3;
-                } else if (window.innerWidth < 1024) {
-                    model.scale.set(0.85, 0.85, 0.85);
-                    model.position.y = 0;
-                } else {
-                    model.scale.set(1, 1, 1);
-                    model.position.y = 0;
-                }
-            }
-        });
-
-        // --- Animation Loop ---
-        function animate() {
-            requestAnimationFrame(animate);
-
-            // Subtle floating animation for the model if it exists (disabled on mobile for performance)
-            if(model && !isMobile) {
-                model.position.y = Math.sin(Date.now() * 0.001) * 0.1;
-            }
-
-            renderer.render(scene, camera);
-        }
-        animate();
-
 
         // --- GSAP Scroll Animations ---
+        // Kill previous ScrollTriggers to avoid duplication/issues
+        ScrollTrigger.getAll().forEach(t => t.kill());
 
-        // Timeline para hero - solo anima el título
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: ".hero",
-                start: "top top",
-                end: "+=100%", // Reduced duration to make it faster
-                scrub: true,   // Instant/Constant scrubbing
-                pin: true,
-            }
-        });
+        const hero = document.querySelector('.hero');
+        if (hero) {
+            // Timeline para hero - solo anima el título
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: ".hero",
+                    start: "top top",
+                    end: "+=100%", 
+                    scrub: true,   
+                    pin: true,
+                }
+            });
 
-        // Line 1: Moves Left
-        tl.to(".line-1", {
-            x: "-150%", 
-            opacity: 0,
-            duration: 1,
-            ease: "none"
-        }, "start");
+            // Line 1: Moves Left
+            tl.to(".line-1", {
+                x: "-150%",
+                opacity: 0,
+                duration: 1,
+                ease: "none"
+            }, "start");
 
-        // Line 3: Moves Right
-        tl.to(".line-3", {
-            x: "150%",
-            opacity: 0,
-            duration: 1,
-            ease: "none"
-        }, "start");
+            // Line 3: Moves Right
+            tl.to(".line-3", {
+                x: "150%",
+                opacity: 0,
+                duration: 1,
+                ease: "none"
+            }, "start");
 
-        // Line 2: Gets Big, Fades Out
-        tl.to(".line-2", {
-            scale: 15,
-            opacity: 0, 
-            duration: 1.5,
-            ease: "none"
-        }, "start");
-
-        // Nueva animación para hero-info (sección separada)
-        gsap.to(".hero-info", {
-            opacity: 1,
-            y: 0,
-            duration: 1.2,
-            ease: "power2.out",
-            scrollTrigger: {
-                trigger: ".info-section",
-                start: "top 80%",
-                end: "top 50%",
-                toggleActions: "play none none reverse"
-            }
-        });
-
-        // Enhance 3D Model rotation on scroll
-        function rotateModel() {
-            // Disabled per user request
-            /*
-            if (model) {
-                gsap.to(model.rotation, {
-                    z: Math.PI * 0.5,
-                    scrollTrigger: {
-                        trigger: ".hero",
-                        start: "top top",
-                        end: "+=150%",
-                        scrub: 1
-                    }
-                });
-            }
-            */
+            // Line 2: Gets Big, Fades Out
+            tl.to(".line-2", {
+                scale: 15,
+                opacity: 0, 
+                duration: 1.5,
+                ease: "none"
+            }, "start");
         }
 
-        // Reveal the main content below hero (Initial load animation)
-        gsap.to(".hero-info", { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+        const infoSection = document.querySelector('.info-section');
+        if(infoSection) {
+            // Nueva animación para hero-info
+            gsap.to(".hero-info", {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".info-section",
+                    start: "top 80%",
+                    end: "top 50%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+            
+             // Reveal the main content below hero (Initial load animation)
+            gsap.to(".hero-info", { opacity: 1, y: 0, duration: 1, delay: 0.5 });
+        }
 
-        // Animate portfolio section entry (content comes up from below)
-        gsap.from(".portfolio-section .container", {
-            y: 100,
-            opacity: 0,
-            duration: 1,
-            scrollTrigger: {
-                trigger: ".portfolio-section",
-                start: "top 80%",
-                end: "top 50%",
-                scrub: 1
-            }
-        });
+        const portfolioSection = document.querySelector('.portfolio-section');
+        if(portfolioSection) {
+             // Animate portfolio section entry
+            gsap.from(".portfolio-section .container", {
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: ".portfolio-section",
+                    start: "top 80%",
+                    end: "top 50%",
+                    scrub: 1
+                }
+            });
+        }
 
 
         // --- Horizontal Scroll Section (Desktop Only) ---
@@ -499,14 +340,13 @@ import Layout from '../layouts/Layout.astro';
                             pin: true,
                             scrub: 1,
                             start: "top top",
-                            end: "+=1500", // Reduced from 3000 to 1500 - much less scroll needed
+                            end: "+=1500", 
                         }
                     });
                 }
             },
-            // Mobile: No horizontal scroll logic required, CSS handles layout
+            // Mobile
             "(max-width: 1023px)": function() {
-                // Optional: Could add simple fade-in for cards on scroll here
                 const cards = gsap.utils.toArray(".h-card");
                 cards.forEach((card: any) => {
                     gsap.from(card, {
@@ -521,17 +361,6 @@ import Layout from '../layouts/Layout.astro';
                 });
             }
         });
+    });
 
-        // --- Dot Grid Mouse Effect ---
-        const cards = document.querySelectorAll('.h-card');
-        cards.forEach(card => {
-            (card as HTMLElement).addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                (card as HTMLElement).style.setProperty('--x', `${x}px`);
-                (card as HTMLElement).style.setProperty('--y', `${y}px`);
-            });
-        });
-    }
 </script>
